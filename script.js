@@ -65,7 +65,7 @@ if (year) year.textContent = new Date().getFullYear();
   document.querySelectorAll('[data-fade]').forEach(card => {
     const imgs = [...card.querySelectorAll('img')];
     if (imgs.length < 2) return;
-    card.classList.add('go');
+    card.setAttribute('data-js-go', '');
     imgs[0].classList.add('on');
     let i = 0;
     setInterval(() => {
@@ -138,6 +138,8 @@ if (year) year.textContent = new Date().getFullYear();
     return { k, box, news: { left: MARGIN * k, top: (BH - MARGIN - NEWS) * k, width: gridW * k, height: NEWS * k } };
   }
   const px = (n) => n.toFixed(2) + 'px';
+  // Tiles sit at 0,0 and move by transform, so only transform and opacity animate.
+  const place = (e, b) => Object.assign(e.style, { transform: 'translate(' + px(b.left) + ',' + px(b.top) + ')', width: px(b.width), height: px(b.height) });
   function render() {
     const g = geometry();
     Object.assign(news.style, { left: px(g.news.left), top: px(g.news.top), width: px(g.news.width), height: px(g.news.height) });
@@ -146,10 +148,10 @@ if (year) year.textContent = new Date().getFullYear();
       if (!e) {
         e = document.createElement('div'); e.className = 'tile'; e.innerHTML = '<span></span><div class="size"></div>';
         e.firstChild.textContent = NAMES[t.type]; board.appendChild(e); els.set(t.id, e);
-        const b = g.box(t); Object.assign(e.style, { left: px(b.left), top: px(b.top), width: px(b.width), height: px(b.height), opacity: 0 }); e.offsetWidth; e.style.opacity = '';
+        const b = g.box(t); place(e, b); e.style.opacity = 0; e.offsetWidth; e.style.opacity = '';
       }
       const b = g.box(t);
-      Object.assign(e.style, { left: px(b.left), top: px(b.top), width: px(b.width), height: px(b.height) });
+      place(e, b);
       e.classList.toggle('sel', t === sel);
     }
     for (const [id, e] of els) if (!tiles.some(t => t.id === id)) { e.style.opacity = 0; els.delete(id); setTimeout(() => e.remove(), 400); }
@@ -165,7 +167,7 @@ if (year) year.textContent = new Date().getFullYear();
   // Positions in the editor's own pixels (the scale only fits the page).
   const sx = () => lay.getBoundingClientRect().width / W;
   const rel = (r) => { const o = lay.getBoundingClientRect(), k = sx(); return { x: (r.left - o.left) / k, y: (r.top - o.top) / k, w: r.width / k, h: r.height / k }; };
-  const goto = (p) => { cursor.style.left = px(p.x); cursor.style.top = px(p.y); };
+  const goto = (p) => { cursor.style.setProperty('--x', px(p.x)); cursor.style.setProperty('--y', px(p.y)); };
   const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   const press = async (el, cls) => { cursor.classList.add('click'); if (el) el.classList.add(cls || 'press'); await sleep(160); cursor.classList.remove('click'); if (el) el.classList.remove(cls || 'press'); };
   const centerOf = (el, dx = 0, dy = 0) => { const r = rel(el.getBoundingClientRect()); return { x: r.x + r.w / 2 + dx, y: r.y + r.h / 2 + dy }; };
@@ -202,7 +204,7 @@ if (year) year.textContent = new Date().getFullYear();
       tiles.push({ id: ++ids, type: 'quote', x: 0, y: 1, w: 1, h: 1 }); sel = tiles[tiles.length - 1]; render(); await sleep(1000);
       // Resize it with the corner handle, a column at a time
       goto(handleOf(sel)); await sleep(1000); await press();
-      cursor.style.transition = 'left .3s ease, top .3s ease, transform .12s';
+      cursor.style.transition = 'transform .3s ease';
       for (let w = 2; w <= COLS; w++) { sel.w = w; render(); goto(handleOf(sel)); await sleep(380); }
       cursor.style.transition = '';
       await sleep(900);
