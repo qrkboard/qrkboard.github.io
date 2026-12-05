@@ -76,14 +76,24 @@ if (year) year.textContent = new Date().getFullYear();
   });
 })();
 
-// Layout editor demo, built from the board's own web app styles: a mouse removes Today,
-// adds Quote of the day, resizes it with the corner handle, then swaps clock and weather.
+
+// Layout editor demo, built from the board's own web app styles. It does what the app does:
+// tries built-in layouts 2 and 3, goes back to 1, removes Devices, drags Quote of the day
+// into the gap, adds Countdown (which fills the space left) and saves. Like the app, tiles
+// redraw at once; only the mouse moves.
 (function () {
   const wrap = document.querySelector('[data-layout-anim]');
   if (!wrap || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const NAMES = { clock: 'Clock', weather: 'Weather', agenda: 'Today · coming up', month: 'Calendar', cameras: 'Cameras', devices: 'Devices', countdown: 'Countdown', quote: 'Quote of the day', brand: 'Branding' };
-  const CHIPS = ['agenda', 'countdown', 'quote', 'brand', 'm1', 'm2'];
-  const BW = 2160, BH = 3840, MARGIN = 48, GAP = 36, NEWS = 170, W = 788;
+  const NAMES = { clock: 'Clock', photoclock: 'Photo clock', weather: 'Weather', agenda: 'Today · coming up', month: 'Calendar', cameras: 'Cameras', devices: 'Devices', markets: 'Markets', countdown: 'Countdown', quote: 'Quote of the day', values: 'Metrics', brand: 'Branding', message: 'Message' };
+  // The tiles Add a tile offers: those not on the board, in the app's order.
+  const TYPES = ['clock', 'photoclock', 'weather', 'agenda', 'month', 'cameras', 'devices', 'markets', 'countdown', 'quote', 'values', 'brand', 'message'];
+  // The app's built-in portrait layouts (src/board/layout.cpp).
+  const BUILTIN = {
+    1: { rows: [16, 25, 34, 21, 16], tiles: [['clock', 0, 0, 4, 1], ['weather', 4, 0, 2, 1], ['agenda', 0, 1, 6, 1], ['month', 0, 2, 6, 1], ['cameras', 0, 3, 6, 1], ['devices', 0, 4, 3, 1], ['quote', 3, 4, 3, 1]] },
+    2: { rows: [44, 28, 28], tiles: [['photoclock', 0, 0, 6, 1], ['weather', 0, 1, 3, 1], ['quote', 0, 2, 3, 1], ['agenda', 3, 1, 3, 2]] },
+    3: { rows: [14, 24, 62], tiles: [['clock', 0, 0, 4, 1], ['weather', 4, 0, 2, 1], ['agenda', 0, 1, 6, 1], ['month', 0, 2, 6, 1]] }
+  };
+  const BW = 2160, BH = 3840, MARGIN = 48, GAP = 36, NEWS = 170, W = 788, COLS = 6;
   const TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 7l-.87 12.14A2 2 0 0116.14 21H7.86a2 2 0 01-1.99-1.86L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>';
   const GRID = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 12h18M12 3v18"/></svg>';
   const host = document.createElement('div');
@@ -94,7 +104,7 @@ if (year) year.textContent = new Date().getFullYear();
     <p class="help">Drag a tile to move it, or its corner to resize. Tap a tile for its settings.</p>
     <div class="editor">
       <div class="board-col"><div class="board"></div>
-        <div class="row" style="gap:8px;margin-top:12px"><span style="font-size:13px;color:var(--mute)">Start from</span><span class="chip">1 · Default</span><span class="chip">2 · Photo clock</span><span class="chip">3 · Calendar</span></div>
+        <div class="row" style="gap:8px;margin-top:12px"><span style="font-size:13px;color:var(--mute)">Start from</span><span class="chip" data-b="1">1 · Default</span><span class="chip" data-b="2">2 · Photo clock</span><span class="chip" data-b="3">3 · Calendar</span></div>
       </div>
       <div class="side">
         <div class="sub-card hidden" data-k="sel"><div class="top"><b data-k="name"></b><span class="btn secondary small" data-k="remove">Remove</span></div>
@@ -103,27 +113,26 @@ if (year) year.textContent = new Date().getFullYear();
         <div class="sub-card"><div class="top"><b>Grid</b></div>
           <label class="f"><span>Columns</span><div class="inp">6</div></label>
           <div style="margin-top:10px;font-size:13px;color:var(--mute)">Share of board height</div>
-          <div class="rows" style="margin-top:6px">${[16, 25, 34, 21, 16].map((n, i) => `<div class="r"><span>Row ${i + 1}</span><div class="inp">${n}</div><span class="icon">${TRASH}</span></div>`).join('')}</div>
+          <div class="rows" style="margin-top:6px" data-k="rows"></div>
           <span class="btn secondary small" style="display:inline-block;margin-top:8px">Add row</span>
           <div class="lchk" style="margin-top:8px"><i></i> News strip</div>
           <div class="lchk"><i></i> Camera alerts cover the calendar</div>
         </div>
       </div>
     </div>
-    <div class="actions"><span class="btn secondary">Undo changes</span><span class="btn primary">Save layout</span></div>
+    <div class="actions"><span class="btn secondary">Undo changes</span><span class="btn primary" data-k="save">Save layout</span></div>
+    <div class="toast"></div>
     <svg class="cursor" viewBox="0 0 30 36"><path d="M3 2v26l7-6 5 11 5-2-5-11h9z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>
   </div>`;
   wrap.appendChild(host);
   const lay = host.firstChild;
   const $ = (k) => lay.querySelector('[data-k="' + k + '"]');
-  const board = lay.querySelector('.board'), cursor = lay.querySelector('.cursor');
-  const rows = [16, 25, 34, 21, 16], COLS = 6;
+  const board = lay.querySelector('.board'), cursor = lay.querySelector('.cursor'), toastEl = lay.querySelector('.toast');
   const news = document.createElement('div');
   news.className = 'news'; news.textContent = 'NEWS'; board.appendChild(news);
 
-  let tiles = [], sel = null, sc = 1, els = new Map(), ids = 0;
-  const START = () => [['clock', 0, 0, 4, 1], ['weather', 4, 0, 2, 1], ['agenda', 0, 1, 6, 1], ['month', 0, 2, 6, 1], ['cameras', 0, 3, 6, 1], ['devices', 0, 4, 6, 1]]
-    .map(([type, x, y, w, h]) => ({ id: ++ids, type, x, y, w, h }));
+  let rows = [], tiles = [], sel = null, lit = 0, els = new Map(), cells = [];
+  function load(n) { const b = BUILTIN[n]; rows = b.rows.slice(); tiles = b.tiles.map(([type, x, y, w, h]) => ({ type, x, y, w, h })); sel = null; }
 
   function geometry() {
     const k = board.clientWidth / BW;
@@ -138,28 +147,33 @@ if (year) year.textContent = new Date().getFullYear();
     return { k, box, news: { left: MARGIN * k, top: (BH - MARGIN - NEWS) * k, width: gridW * k, height: NEWS * k } };
   }
   const px = (n) => n.toFixed(2) + 'px';
+  const place = (e, b) => Object.assign(e.style, { left: px(b.left), top: px(b.top), width: px(b.width), height: px(b.height) });
   function render() {
     const g = geometry();
-    Object.assign(news.style, { left: px(g.news.left), top: px(g.news.top), width: px(g.news.width), height: px(g.news.height) });
+    place(news, g.news);
+    // The grid's cells, so empty space shows.
+    for (const c of cells) c.remove();
+    cells = [];
+    for (let y = 0; y < rows.length; y++) for (let x = 0; x < COLS; x++) {
+      const c = document.createElement('div'); c.className = 'cell'; place(c, g.box({ x, y, w: 1, h: 1 })); board.insertBefore(c, board.firstChild); cells.push(c);
+    }
     for (const t of tiles) {
-      let e = els.get(t.id);
+      let e = els.get(t.type);
       if (!e) {
         e = document.createElement('div'); e.className = 'tile'; e.innerHTML = '<span></span><div class="size"></div>';
-        e.firstChild.textContent = NAMES[t.type]; board.appendChild(e); els.set(t.id, e);
-        const b = g.box(t); Object.assign(e.style, { left: px(b.left), top: px(b.top), width: px(b.width), height: px(b.height), opacity: 0 }); e.offsetWidth; e.style.opacity = '';
+        e.firstChild.textContent = NAMES[t.type]; board.appendChild(e); els.set(t.type, e);
       }
-      const b = g.box(t);
-      Object.assign(e.style, { left: px(b.left), top: px(b.top), width: px(b.width), height: px(b.height) });
+      place(e, g.box(t));
       e.classList.toggle('sel', t === sel);
     }
-    for (const [id, e] of els) if (!tiles.some(t => t.id === id)) { e.style.opacity = 0; els.delete(id); setTimeout(() => e.remove(), 400); }
+    for (const [type, e] of els) if (!tiles.some(t => t.type === type)) { e.remove(); els.delete(type); }
     $('sel').classList.toggle('hidden', !sel);
     if (sel) { $('name').textContent = NAMES[sel.type]; $('fx').textContent = sel.x + 1; $('fy').textContent = sel.y + 1; $('fw').textContent = sel.w; $('fh').textContent = sel.h; }
-    const chips = CHIPS.filter(c => c === 'm1' || c === 'm2' || !tiles.some(t => t.type === c));
-    $('chips').replaceChildren(...chips.map(c => {
-      const s = document.createElement('span'); s.className = 'chip'; s.dataset.c = c;
-      s.textContent = '+ ' + (c === 'm1' ? 'Metrics · Backyard' : c === 'm2' ? 'Metrics' : NAMES[c]); return s;
+    for (const b of lay.querySelectorAll('[data-b]')) b.classList.toggle('on', +b.dataset.b === lit);
+    $('chips').replaceChildren(...TYPES.filter(c => !tiles.some(t => t.type === c)).map(c => {
+      const s = document.createElement('span'); s.className = 'chip'; s.dataset.c = c; s.textContent = '+ ' + NAMES[c]; return s;
     }));
+    $('rows').innerHTML = rows.map((n, i) => `<div class="r"><span>Row ${i + 1}</span><div class="inp">${n}</div><span class="icon">${TRASH}</span></div>`).join('');
   }
 
   // Positions in the editor's own pixels (the scale only fits the page).
@@ -167,20 +181,24 @@ if (year) year.textContent = new Date().getFullYear();
   const rel = (r) => { const o = lay.getBoundingClientRect(), k = sx(); return { x: (r.left - o.left) / k, y: (r.top - o.top) / k, w: r.width / k, h: r.height / k }; };
   const goto = (p) => { cursor.style.left = px(p.x); cursor.style.top = px(p.y); };
   const sleep = (ms) => new Promise(r => setTimeout(r, ms));
-  const press = async (el, cls) => { cursor.classList.add('click'); if (el) el.classList.add(cls || 'press'); await sleep(160); cursor.classList.remove('click'); if (el) el.classList.remove(cls || 'press'); };
+  const press = async (el) => { cursor.classList.add('click'); if (el) el.classList.add('press'); await sleep(160); cursor.classList.remove('click'); if (el) el.classList.remove('press'); };
   const centerOf = (el, dx = 0, dy = 0) => { const r = rel(el.getBoundingClientRect()); return { x: r.x + r.w / 2 + dx, y: r.y + r.h / 2 + dy }; };
   const tileOf = (type) => tiles.find(t => t.type === type);
-  const handleOf = (t) => { const b = geometry().box(t), o = rel(board.getBoundingClientRect()); return { x: o.x + 1 + b.left + b.width - 6, y: o.y + 1 + b.top + b.height - 6 }; };
+  let toastT;
+  const toast = (m) => { toastEl.textContent = m; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 2600); };
 
   function fit() {
     const was = wrap.classList.contains('live');
     wrap.classList.add('live');
     const k = wrap.clientWidth / W;
     lay.style.transform = 'scale(' + k + ')';
-    sel = tiles[0] || null; render();
-    const h = lay.offsetHeight * k;
-    host.style.height = px(h); wrap.style.minHeight = px(h);
-    sel = null; render();
+    // Measure at its tallest: a tile selected and every chip listed.
+    const keep = [rows, tiles, sel];
+    load(1); tiles = tiles.slice(0, 1); sel = tiles[0]; render();
+    lay.style.minHeight = '';
+    const h = lay.offsetHeight;
+    lay.style.minHeight = px(h); host.style.height = px(h * k); wrap.style.minHeight = px(h * k);
+    [rows, tiles, sel] = keep; render();
     if (!was) wrap.classList.remove('live');
   }
   let alive = false, gen = 0;
@@ -189,34 +207,44 @@ if (year) year.textContent = new Date().getFullYear();
     alive = true; const me = ++gen;
     const live = () => alive && me === gen;
     wrap.classList.add('live');
+    const chip = (n) => lay.querySelector('[data-b="' + n + '"]');
     while (live()) {
-      tiles = START(); sel = null; render();
-      cursor.style.transition = 'none'; goto({ x: 520, y: 330 }); cursor.getBoundingClientRect(); cursor.style.transition = '';
+      load(1); lit = 0; render();
+      cursor.style.transition = 'none'; goto({ x: 560, y: 330 }); cursor.getBoundingClientRect(); cursor.style.transition = '';
       await sleep(900); if (!live()) break;
-      // Select Today, then Remove
-      goto(centerOf(els.get(tileOf('agenda').id))); await sleep(1000); await press(); sel = tileOf('agenda'); render(); await sleep(900);
-      goto(centerOf($('remove'))); await sleep(1000); await press($('remove')); tiles = tiles.filter(t => t !== sel); sel = null; render(); await sleep(900);
-      // Add Quote of the day
-      goto(centerOf(lay.querySelector('[data-c="quote"]'))); await sleep(1100);
-      await press(lay.querySelector('[data-c="quote"]'));
-      tiles.push({ id: ++ids, type: 'quote', x: 0, y: 1, w: 1, h: 1 }); sel = tiles[tiles.length - 1]; render(); await sleep(1000);
-      // Resize it with the corner handle, a column at a time
-      goto(handleOf(sel)); await sleep(1000); await press();
-      cursor.style.transition = 'left .3s ease, top .3s ease, transform .12s';
-      for (let w = 2; w <= COLS; w++) { sel.w = w; render(); goto(handleOf(sel)); await sleep(380); }
+      // Try layouts 2 and 3, then back to 1
+      for (const n of [2, 3, 1]) {
+        goto(centerOf(chip(n))); await sleep(1000); await press(chip(n));
+        load(n); lit = n; render(); toast('Layout ' + n + ': save to use it'); await sleep(1700);
+        if (!live()) break;
+      }
+      if (!live()) break;
+      // Select Devices, then Remove
+      goto(centerOf(els.get('devices'))); await sleep(1000); await press(); sel = tileOf('devices'); render(); await sleep(900);
+      goto(centerOf($('remove'))); await sleep(1000); await press($('remove')); tiles = tiles.filter(t => t !== sel); sel = null; render(); await sleep(1000);
+      if (!live()) break;
+      // Drag Quote of the day into the gap, a cell at a time
+      const quote = tileOf('quote');
+      let p = centerOf(els.get('quote'));
+      goto(p); await sleep(1000); await press(); sel = quote; render(); await sleep(500);
+      const step = (geometry().box({ x: 1, y: 0, w: 1, h: 1 }).left - geometry().box({ x: 0, y: 0, w: 1, h: 1 }).left) / sx();
+      cursor.style.transition = 'left .35s ease, top .35s ease, transform .12s';
+      for (let x = quote.x - 1; x >= 0; x--) { p = { x: p.x - step, y: p.y }; goto(p); await sleep(180); quote.x = x; render(); await sleep(260); }
       cursor.style.transition = '';
-      await sleep(900);
-      // Swap clock and weather by dragging
-      const clock = tileOf('clock'), weather = tileOf('weather');
-      goto(centerOf(els.get(clock.id), -30, 0)); await sleep(1000); await press(); sel = clock; render(); await sleep(700);
-      goto(centerOf(els.get(weather.id), 20, 0)); await sleep(250);
-      clock.x = 2; weather.x = 0; render(); await sleep(1100);
-      goto({ x: 520, y: 330 }); await sleep(3000);
+      await sleep(1000); if (!live()) break;
+      // Add Countdown: the first free cell, grown to fill the space
+      const add = () => lay.querySelector('[data-c="countdown"]');
+      goto(centerOf(add())); await sleep(1100); await press(add());
+      const t = { type: 'countdown', x: 3, y: 4, w: 3, h: 1 }; tiles.push(t); sel = t; render(); await sleep(1500);
+      if (!live()) break;
+      // Save
+      goto(centerOf($('save'))); await sleep(1000); await press($('save')); toast('Layout saved');
+      await sleep(1000); goto({ x: 560, y: 330 }); await sleep(2600);
       host.style.opacity = 0; await sleep(500); host.style.opacity = '';
     }
   }
   host.style.transition = 'opacity .45s';
-  tiles = START(); fit();
+  load(1); fit();
   addEventListener('resize', fit);
   new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) run(); else { alive = false; gen++; wrap.classList.remove('live'); }
