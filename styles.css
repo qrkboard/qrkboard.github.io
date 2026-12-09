@@ -168,6 +168,12 @@ a.store:hover { border-color: #777f8c; }
 .shot-card.fade img:first-child { opacity: 1; }
 .shot-card.fade.go img:first-child { opacity: 0; }
 .shot-card.fade.go img.on { opacity: 1; }
+.screen-frame.fade { display: grid; }
+.screen-frame.fade img { grid-area: 1 / 1; opacity: 0; transition: opacity 1.5s ease; }
+.screen-frame.fade img:first-child { opacity: 1; }
+.screen-frame.fade.go img:first-child { opacity: 0; }
+.screen-frame.fade.go img.on { opacity: 1; }
+.shot-card.portrait.big { width: min(100%, 460px); margin-inline: auto; }
 
 @media (min-width: 1001px) {
   .screen-frame { transform: perspective(1400px) rotateY(-9deg); }
