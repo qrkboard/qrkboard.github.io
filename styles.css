@@ -286,6 +286,41 @@ a.store:hover { border-color: #777f8c; }
 .lay .cursor.click{transform:scale(.8)}
 @media (prefers-reduced-motion:reduce){.lay-host{display:none!important}.editor-image.live>img{visibility:visible}}
 
+/* Landing pages (home, business, cameras) */
+.main-nav > a[aria-current="page"] { color: #fff; }
+.hero-copy > .eyebrow { margin-bottom: 14px; }
+.hero-portrait .hero-visual { display: flex; justify-content: center; }
+.tiles-section { padding-top: 90px; padding-bottom: 90px; }
+.tile-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.tile-grid.three { grid-template-columns: repeat(3, 1fr); max-width: 1050px; margin-inline: auto; }
+.tile-card { padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: #171c22; }
+.tile-card h3 { font-size: 17px; margin-bottom: 6px; }
+.tile-card p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+.tiles-note { text-align: center; color: var(--muted); font-size: 15px; margin: 28px auto 0; max-width: 640px; }
+.shot-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.shot-pair figure, .wide-shot { margin: 0; }
+.wide-shot { max-width: 1000px; margin-inline: auto; }
+.shot-pair figcaption { text-align: center; color: var(--muted); font-size: 14px; margin-top: 12px; }
+.center-link { text-align: center; margin: 32px 0 0; }
+.pricing-grid.single { grid-template-columns: minmax(0, 380px); justify-content: center; }
+.cross-section { padding-bottom: 100px; }
+.cross-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; max-width: 1050px; margin-inline: auto; }
+.cross-card { display: flex; flex-direction: column; gap: 8px; padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: #171c22; transition: border-color .2s ease; }
+.cross-card:hover { border-color: #777f8c; }
+.cross-card b { font-family: Manrope, sans-serif; font-size: 20px; letter-spacing: -.5px; }
+.cta-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 24px; }
+.audience-copy > .cta-row .button { margin: 0; }
+
+@media (max-width: 1000px) {
+  .tile-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px) {
+  .tiles-section { padding-top: 64px; padding-bottom: 64px; }
+  .tile-grid, .tile-grid.three, .shot-pair, .cross-grid { grid-template-columns: 1fr; }
+  .cross-section { padding-bottom: 70px; }
+  .footer-links { flex-wrap: wrap; row-gap: 8px; }
+}
+
 @media (max-width: 1000px) {
   .hero { grid-template-columns: 1fr; gap: 40px; }
   .hero-copy { max-width: 720px; }
