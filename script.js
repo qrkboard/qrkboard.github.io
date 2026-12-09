@@ -20,16 +20,19 @@ if (year) year.textContent = new Date().getFullYear();
   const stage = document.getElementById('stage'), img = document.getElementById('shot');
   if (!stage || !img) return;
   const st = { layout: '1', orient: 'landscape', theme: 'dark', style: 'float' };
-  const names = { '1': 'everything', '2': 'photo clock', '3': 'calendar' };
+  const names = { '1': 'everything', '2': 'photo clock', '3': 'calendar', business: 'business', cameras: 'cameras' };
+  const base = img.getAttribute('src').startsWith('/') ? '/assets/screens/' : 'assets/screens/';
   document.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     st[seg.dataset.key] = b.dataset.v;
     seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    const land = st.orient === 'landscape';
+    const land = st.orient === 'landscape', lines = st.style === 'lines' ? '-lines' : '';
     stage.dataset.orient = st.orient;
     img.width = land ? 1920 : 1080; img.height = land ? 1080 : 1920;
     img.alt = `QRK Board, ${names[st.layout]} layout, ${st.orient}, ${st.theme} theme, ${st.style} style`;
-    img.src = `assets/screens/${st.orient}-${st.layout}-${st.theme}${st.style === 'lines' ? '-lines' : ''}.jpg`;
+    img.src = base + (/^\d$/.test(st.layout)
+      ? `${st.orient}-${st.layout}-${st.theme}${lines}.jpg`
+      : `${st.layout}${land ? '-landscape' : ''}-${st.theme}${lines}.jpg`);
   }));
 })();
 
