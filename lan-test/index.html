@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>QRK Board connection test</title>
+<style>
+body{font:17px system-ui;margin:0;padding:16px;max-width:560px}
+input{font:inherit;width:100%;box-sizing:border-box;padding:10px;margin:4px 0 12px}
+button{font:inherit;width:100%;padding:14px;margin:6px 0;border-radius:10px;border:0;background:#4a5bd4;color:#fff}
+pre{background:#f2f2f2;padding:10px;white-space:pre-wrap;font-size:14px;border-radius:8px}
+small{color:#666}
+</style></head><body>
+<h2>QRK Board connection test</h2>
+<small id=ua></small>
+<label>Board address (host:port)<input id=h value="mm.local:8088" autocapitalize=off autocorrect=off></label>
+<button id=b1>1. Open board in new tab</button>
+<button id=b2>2. Fetch board directly (Chrome local network)</button>
+<button id=b3>3. Plain fetch (no CORS)</button>
+<pre id=log>Results appear here.</pre>
+<script>
+var L=[],t0=Date.now();
+function log(s){L.push(((Date.now()-t0)/1000).toFixed(1)+"s "+s);document.getElementById("log").textContent=L.join("\n");}
+function host(){return document.getElementById("h").value.trim();}
+document.getElementById("ua").textContent=navigator.userAgent;
+log("page loaded over "+location.protocol);
+var waiting=null;
+window.addEventListener("message",function(e){
+  if(e.data&&e.data.qrk==="connected"){log("1: got 'connected' message from "+e.origin);clearTimeout(waiting);waiting=null;}
+});
+b1.onclick=function(){
+  t0=Date.now();log("1: opening http://"+host()+"/hello");
+  var w=window.open("http://"+host()+"/hello","_blank");
+  log(w?"1: tab opened":"1: window.open returned null (popup blocked?)");
+  waiting=setTimeout(function(){log("1: NO message after 6s (board unreachable, or opener lost)");waiting=null;},6000);
+};
+function f(n,opts){
+  t0=Date.now();log(n+": fetching...");
+  var c=new AbortController();setTimeout(function(){c.abort();},6000);
+  opts.signal=c.signal;
+  fetch("http://"+host()+"/ping",opts).then(function(r){return r.text();})
+   .then(function(x){log(n+": OK "+x);}).catch(function(e){log(n+": FAILED "+e.name+": "+e.message);});
+}
+b2.onclick=function(){f("2",{mode:"cors",targetAddressSpace:"local"});};
+b3.onclick=function(){f("3",{mode:"no-cors"});};
+</script></body></html>
