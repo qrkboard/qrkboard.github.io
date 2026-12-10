@@ -13,7 +13,7 @@ small{color:#666}
 <h2>QRK Board connection test</h2>
 <small id=ua></small>
 <label>Board address (host:port)<input id=h value="mm.local:8088" autocapitalize=off autocorrect=off></label>
-<button id=b1>1. Open board in new tab</button>
+<button id=b1>1. Open board admin page in new tab</button>
 <button id=b2>2. Fetch board directly (Chrome local network)</button>
 <button id=b3>3. Plain fetch (no CORS)</button>
 <pre id=log>Results appear here.</pre>
@@ -28,8 +28,8 @@ window.addEventListener("message",function(e){
   if(e.data&&e.data.qrk==="connected"){log("1: got 'connected' message from "+e.origin);clearTimeout(waiting);waiting=null;}
 });
 b1.onclick=function(){
-  t0=Date.now();log("1: opening http://"+host()+"/hello");
-  var w=window.open("http://"+host()+"/hello","_blank");
+  t0=Date.now();log("1: opening http://"+host()+"/");
+  var w=window.open("http://"+host()+"/","_blank");
   log(w?"1: tab opened":"1: window.open returned null (popup blocked?)");
   waiting=setTimeout(function(){log("1: NO message after 6s (board unreachable, or opener lost)");waiting=null;},6000);
 };
