@@ -13,8 +13,9 @@ small{color:#666}
 <h2>QRK Board connection test</h2>
 <small id=ua></small>
 <label>Board address (host:port)<input id=h value="mm.local:8088" autocapitalize=off autocorrect=off></label>
-<button id=b1>1. Open board admin page in new tab</button>
+<button id=b1>1. Open board in new tab</button>
 <button id=b2>2. Fetch board directly (Chrome local network)</button>
+<button id=b4>4. Open board, board bounces back here</button>
 <button id=b3>3. Plain fetch (no CORS)</button>
 <pre id=log>Results appear here.</pre>
 <script>
@@ -23,6 +24,7 @@ function log(s){L.push(((Date.now()-t0)/1000).toFixed(1)+"s "+s);document.getEle
 function host(){return document.getElementById("h").value.trim();}
 document.getElementById("ua").textContent=navigator.userAgent;
 log("page loaded over "+location.protocol);
+if(/[?&]connected=1/.test(location.search))log("4: BOUNCED BACK from board: reached it");
 var waiting=null;
 window.addEventListener("message",function(e){
   if(e.data&&e.data.qrk==="connected"){log("1: got 'connected' message from "+e.origin);clearTimeout(waiting);waiting=null;}
@@ -40,6 +42,7 @@ function f(n,opts){
   fetch("http://"+host()+"/ping",opts).then(function(r){return r.text();})
    .then(function(x){log(n+": OK "+x);}).catch(function(e){log(n+": FAILED "+e.name+": "+e.message);});
 }
+b4.onclick=function(){location.href="http://"+host()+"/?return="+encodeURIComponent("https://qrkboard.ca/lan-test/");};
 b2.onclick=function(){f("2",{mode:"cors",targetAddressSpace:"local"});};
 b3.onclick=function(){f("3",{mode:"no-cors"});};
 </script></body></html>
