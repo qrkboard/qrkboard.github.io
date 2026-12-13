@@ -38,21 +38,20 @@
 <label><span id="fb-l1">What happened?</span><textarea id="fb-a" rows="4" required></textarea></label>
 <label><span id="fb-l2">What did you expect?</span><textarea id="fb-b" rows="3"></textarea></label>
 <label>Device and app version<input id="fb-env" placeholder="Fire TV Stick 4K, r5"></label>
-<label>Support code (if you sent a report)<input id="fb-code" maxlength="12" placeholder="QRK-7F3K" autocapitalize="characters"></label>
 <p class="muted-note">Your message becomes a public issue. Don't include passwords, camera addresses or personal details.</p>
 <input id="fb-site" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 <button class="button button-primary" type="submit">Send <span aria-hidden="true">→</span></button><p id="fb-msg" class="muted-note" role="status"></p>
 </form>
 <script>
 (function(){var ENDPOINT='https://qrk-feedback.qrk-feedback.workers.dev',t='bug',f=document.getElementById('fb'),msg=document.getElementById('fb-msg'),btn=f.querySelector('[type=submit]');
-var q=new URLSearchParams(location.search),pre=[q.get('p'),q.get('v')].filter(Boolean).join(', ').slice(0,200);if(pre)document.getElementById('fb-env').value=pre;if(q.get('code'))document.getElementById('fb-code').value=q.get('code').slice(0,12);
+var q=new URLSearchParams(location.search),pre=[q.get('p'),q.get('v')].filter(Boolean).join(', ').slice(0,200);if(pre)document.getElementById('fb-env').value=pre;
 var L={bug:['What happened?','What did you expect?'],feature:['What would you like?','Why would it help?']};
 f.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){t=b.dataset.v;f.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.getElementById('fb-l1').textContent=L[t][0];document.getElementById('fb-l2').textContent=L[t][1]}});
 f.onsubmit=function(e){e.preventDefault();var v=function(i){return document.getElementById(i).value.trim()};btn.disabled=true;msg.textContent='Sending...';
-fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:t,title:v('fb-title'),a:v('fb-a'),b:v('fb-b'),device:v('fb-env'),code:v('fb-code'),website:v('fb-site')})})
+fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:t,title:v('fb-title'),a:v('fb-a'),b:v('fb-b'),device:v('fb-env'),website:v('fb-site')})})
 .then(function(r){return r.json()}).then(function(d){msg.textContent=d.message;if(d.ok)f.reset()}).catch(function(){msg.textContent='Could not reach the server, try again later'}).then(function(){btn.disabled=false})}})();
 </script></main>
-  <footer class="site-footer"><div class="section-wrap footer-inner"><a class="brand" href="index.html"><canvas class="logo" width="152" height="152" aria-hidden="true"></canvas><span>QRK <b>Board</b></span></a><span class="footer-tagline">Dashboards for Android TV, Fire TV and Android tablets.</span><div class="footer-links"><a href="privacy.html">Privacy</a><a href="index.html#faq">FAQ</a><a href="/help.html">Help</a><a href="feedback.html">Feedback</a><a href="mailto:qrkboard@gmail.com">Contact</a></div><span class="copyright">© <span id="year">2026</span> QRK Board</span></div></footer>
+  <footer class="site-footer"><div class="section-wrap footer-inner"><a class="brand" href="index.html"><canvas class="logo" width="152" height="152" aria-hidden="true"></canvas><span>QRK <b>Board</b></span></a><span class="footer-tagline">Dashboards for Android TV, Fire TV and Android tablets.</span><div class="footer-links"><a href="privacy.html">Privacy</a><a href="index.html#faq">FAQ</a><a href="feedback.html">Feedback</a><a href="mailto:qrkboard@gmail.com">Contact</a></div><span class="copyright">© <span id="year">2026</span> QRK Board</span></div></footer>
   <script src="script.js?v=11"></script>
 </body>
 </html>

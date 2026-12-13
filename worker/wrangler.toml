@@ -5,10 +5,3 @@ compatibility_date = "2026-10-01"
 [vars]
 REPO = "qrkboard/feedback"
 ORIGIN = "https://qrkboard.github.io"
-
-# Support reports (Report a problem › Send). Create it once:
-#   npx wrangler kv namespace create REPORTS
-# then paste the id here.
-[[kv_namespaces]]
-binding = "REPORTS"
-id = "PASTE_ID_HERE"
