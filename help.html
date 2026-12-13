@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101317">
+  <meta name="description" content="Fix common QRK Board problems, or send a report.">
+  <title>Help - QRK Board</title>
+  <link rel="icon" type="image/svg+xml" href="assets/qrk-mark.svg?v=3">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=18">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="QRK Board home">
+      <canvas class="logo" width="152" height="152" aria-hidden="true"></canvas>
+      <span>QRK <b>Board</b></span>
+    </a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
+    <nav id="main-nav" class="main-nav">
+      <a href="/home-dashboard/">For home</a>
+      <a href="/business-dashboard/">For business</a>
+      <a href="/security-camera-dashboard/">Cameras</a>
+      <a href="/screenshots/">Screenshots</a>
+      <a href="/#privacy">Privacy</a>
+      <a class="nav-cta" href="index.html#pro">Pricing</a>
+    </nav>
+  </header>
+
+  <main class="doc section-wrap"><div class="eyebrow">Help</div><h1 id="qrk-board-help">QRK Board help</h1>
+<p>Find your problem, try the steps, and if it's still wrong, send a
+report from <strong>Device › More › Report a problem</strong>. It takes
+one tap and holds no private text.</p>
+<p><strong>What's wrong?</strong></p>
+<ul>
+<li><a href="#black-screen">The screen is black, stuck or not
+starting</a></li>
+<li><a href="#cant-open-settings">I can't open the settings
+page</a></li>
+<li><a href="#calendars">My calendar is empty or missing events</a></li>
+<li><a href="#cameras">A camera shows no picture</a></li>
+<li><a href="#weather">Weather is wrong or missing</a></li>
+<li><a href="#news">News is empty</a></li>
+<li><a href="#clock-and-photos">The clock or photos look wrong</a></li>
+<li><a href="#messages-branding-metrics">Messages, branding or metrics
+don't show</a></li>
+<li><a href="#plans-and-purchases">I subscribed but features are
+locked</a></li>
+<li><a href="#updates">An update doesn't work</a></li>
+<li><a href="#send-a-report">Something else</a></li>
+</ul>
+<h2 id="black-screen">Black screen</h2>
+<ol type="1">
+<li>Wait a minute. The board shows a start-up animation, then the
+layout.</li>
+<li>Press Back or Home once, then open QRK Board again. On Android the
+board only runs while the app is on screen.</li>
+<li>In the web app, open <strong>Device › More › Restart or
+reset</strong> and choose <strong>Restart</strong>.</li>
+<li>Check the layout in <strong>Display › Layout</strong>: a layout with
+no tiles is a black screen. <strong>Built-in layout</strong> puts the
+standard one back.</li>
+<li>Night mode set to a screen-off or dark option? Check <strong>Display
+› Night</strong>.</li>
+</ol>
+<p>Still black? <a href="#send-a-report">Send a report</a>.</p>
+<h2 id="cant-open-settings">Can't open settings</h2>
+<ol type="1">
+<li>The phone or computer and the board must be on the same Wi-Fi or
+network.</li>
+<li>Use the address on the board's setup card or in the app (for example
+<code>http://192.168.1.20:8088</code>). Names ending in
+<code>.local</code> don't work on every network: use the number.</li>
+<li>A guest Wi-Fi or a network that isolates devices blocks it. Join the
+main network.</li>
+<li>Type <code>http://</code>, not <code>https://</code>.</li>
+<li>Restart the board and try again.</li>
+</ol>
+<p>Still can't? Send a report from the board itself if you can reach it,
+or <a href="https://qrkboard.ca/feedback.html">contact us</a>.</p>
+<h2 id="calendars">Calendars</h2>
+<p><strong>Empty, or an error:</strong></p>
+<ol type="1">
+<li>Use the calendar's <strong>iCal (ICS)</strong> link, not the web
+page link. It ends in <code>.ics</code> or says "iCal" or "secret
+address".
+<ul>
+<li>Google: Settings › your calendar › Integrate › Secret address in
+iCal format.</li>
+<li>Outlook: Calendar › Shared calendars › Publish a calendar, then copy
+the ICS link.</li>
+<li>Yahoo and others: look for "iCal" or "ICS", not "HTML".</li>
+</ul></li>
+<li>A link starting with <code>webcal://</code> needs
+<code>https://</code> instead.</li>
+<li>Open the link in a browser: it should download a file, not show a
+page.</li>
+<li>A newly published calendar can take a few minutes to appear.</li>
+</ol>
+<p><strong>Events missing or at the wrong time:</strong></p>
+<ul>
+<li>Check the device's time zone and clock.</li>
+<li>"Monday to Friday only" hides weekend events.</li>
+<li>Changes show after the next update (<strong>Update
+every</strong>).</li>
+</ul>
+<p><strong>Google sign-in:</strong> available on Android and Google TV
+devices. If it says the app isn't verified or sign-in fails, tap Sign in
+again, and make sure the account has Google Calendar. Fire TV, Vega OS
+and Apple devices use the iCal link.</p>
+<p>Still wrong? <a href="#send-a-report">Send a report</a>.</p>
+<h2 id="cameras">Cameras</h2>
+<ol type="1">
+<li>Use the <strong>Test</strong> button on the camera's card first. It
+says what failed.</li>
+<li>The camera and the board must be on the same network.</li>
+<li>Check the address, port, user name and password. Passwords with
+symbols can break addresses: try a simpler one on a camera user you
+create just for the board.</li>
+<li>A picture but no live video: the camera may use a video format this
+device can't play. Try the camera's sub-stream or H.264.</li>
+<li>Black or frozen picture: fewer cameras at once, or a lower
+resolution on the camera.</li>
+<li>No alerts: check the alert settings on the camera and the alert area
+on the card.</li>
+</ol>
+<p>Still wrong? <a href="#send-a-report">Send a report</a>.</p>
+<h2 id="weather">Weather</h2>
+<ol type="1">
+<li>Pick the <strong>Country</strong> first, then the
+<strong>City</strong>.</li>
+<li>Wrong units: set <strong>Metric</strong>.</li>
+<li>Weather comes from public services (weather.gov in the US,
+Environment Canada, MET Norway elsewhere). If one is down, the board
+keeps the last forecast and tries again.</li>
+<li>Check the device's clock and time zone.</li>
+</ol>
+<h2 id="news">News</h2>
+<ol type="1">
+<li>Pick sources under <strong>News</strong>; more are under "Show more
+news sources".</li>
+<li>A source you added yourself must be a news feed (RSS) address.</li>
+<li>Empty for a while: the source may be down. Try another.</li>
+</ol>
+<h2 id="clock-and-photos">Clock and photos</h2>
+<ul>
+<li>Wrong time: the device's time zone and clock. Set <strong>24-hour
+clock</strong> as you like.</li>
+<li>Flip clock silent: turn on <strong>Flip sound</strong>.</li>
+<li>Photos: add up to 10; very large ones can be slow. Add a few at a
+time.</li>
+<li>Photo clock color: <strong>Select clock color from photos</strong>
+picks a color from each photo.</li>
+</ul>
+<h2 id="messages-branding-metrics">Messages, branding, metrics</h2>
+<ul>
+<li><strong>Messages:</strong> add a message tile in <strong>Display ›
+Layout</strong>, one for each message or one that turns through all of
+them. Text that is too long shrinks to fit.</li>
+<li><strong>Branding and Metrics</strong> are part of Pro. Greyed cards
+are previews.</li>
+<li><strong>Metrics</strong> not loading: the Help link on the card has
+a full guide.</li>
+</ul>
+<h2 id="plans-and-purchases">Plans and purchases</h2>
+<ol type="1">
+<li>Subscribe with the same store account on the same device type you
+bought on. Purchases are per store.</li>
+<li>Restart the app after subscribing. The cards turn on within a
+minute.</li>
+<li>The plan stays on until the end of the paid period after you
+cancel.</li>
+<li>The app from a store and a downloaded APK are signed differently. To
+switch, uninstall one first. That erases its settings, so make a backup
+(<strong>Device › More › Backup and restore</strong>).</li>
+<li>The downloaded APK and the Pi can't buy plans.</li>
+</ol>
+<h2 id="updates">Updates</h2>
+<ul>
+<li><strong>Store apps</strong> update through the store. The Software
+update card is for downloaded APKs and the Pi.</li>
+<li>Android won't install a lower version over a higher one.</li>
+<li>An update that fails: restart the board, then try again. Keep the
+board plugged in during the update.</li>
+</ul>
+<h2 id="send-a-report">Send a report</h2>
+<ol type="1">
+<li>Open the web app: <strong>Device › More › Report a
+problem</strong>.</li>
+<li>Read what it will send. Web addresses, emails and keys are masked;
+calendar, news and camera details are never included.</li>
+<li>Tap <strong>Send report</strong>. You get a support code like
+<strong>QRK-7F3K</strong>.</li>
+<li>Give us the code on the <a
+href="https://qrkboard.ca/feedback.html">contact form</a> with a line on
+what you expected and what happened.</li>
+</ol>
+<p>Prefer not to send? <strong>Copy</strong> or
+<strong>Download</strong> the text and attach it yourself.</p>
+</main>
+  <footer class="site-footer"><div class="section-wrap footer-inner"><a class="brand" href="index.html"><canvas class="logo" width="152" height="152" aria-hidden="true"></canvas><span>QRK <b>Board</b></span></a><span class="footer-tagline">Dashboards for Android TV, Fire TV and Android tablets.</span><div class="footer-links"><a href="privacy.html">Privacy</a><a href="index.html#faq">FAQ</a><a href="/help.html">Help</a><a href="feedback.html">Feedback</a><a href="mailto:qrkboard@gmail.com">Contact</a></div><span class="copyright">© <span id="year">2026</span> QRK Board</span></div></footer>
+  <script src="script.js?v=11"></script>
+</body>
+</html>
