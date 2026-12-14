@@ -54,8 +54,14 @@ if (year) year.textContent = new Date().getFullYear();
     x.lineWidth = .3934 * U; x.beginPath(); x.arc(C, C, .8033 * U, 0, TAU); x.stroke();
     x.beginPath(); tail.forEach(([px, py], i) => x[i ? 'lineTo' : 'moveTo'](px, py)); x.closePath(); x.fill();
   }
+  // Browsers without conic gradients keep the still SVG mark set in styles.css.
   const ctxs = cvs.map(c => c.getContext('2d'));
-  function f(t) { ctxs.forEach(x => draw(x, t)); if (!still) requestAnimationFrame(f) }
+  if (!ctxs[0] || !ctxs[0].createConicGradient) return;
+  function f(t) {
+    try { ctxs.forEach(x => draw(x, t)) } catch (e) { cvs.forEach(c => c.classList.remove('drawn')); ctxs.forEach(x => x.clearRect(0, 0, W, W)); return }
+    cvs.forEach(c => c.classList.add('drawn'));
+    if (!still) requestAnimationFrame(f);
+  }
   requestAnimationFrame(f);
 })();
 

@@ -52,7 +52,8 @@ h1, h2, h3 { font-family: Manrope, sans-serif; margin: 0; }
   white-space: nowrap;
 }
 .brand b { font-weight: 800; }
-.logo { width: 38px; height: 38px; flex: none; }
+.logo { width: 38px; height: 38px; flex: none; background: url(assets/qrk-mark.svg?v=3) center / contain no-repeat; }
+.logo.drawn { background: none; }
 .main-nav { display: flex; align-items: center; gap: 31px; font-size: 14px; color: #c2c8d0; }
 .main-nav > a:not(.nav-cta):hover,
 .footer-links a:hover { color: #fff; }
