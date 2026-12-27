@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101317">
+  <meta name="theme-color" content="#0d1114">
   <title>QRK Board</title>
   <meta name="description" content="Turn an Android TV, Fire TV or Android tablet into your own information display: calendar, weather, news and more. Free for home, with Pro for business.">
   <link rel="canonical" href="https://qrkboard.ca/">
@@ -18,8 +18,8 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=19">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=22">
 </head>
 <body>
   <header class="site-header">
@@ -39,7 +39,7 @@
   </header>
 
   <main id="top">
-    <section class="hero section-wrap">
+    <section class="hero hero-tilt section-wrap">
       <div class="hero-copy">
         <h1>A dashboard for the screen you already own</h1>
         <p class="hero-lede">Put your calendar, weather, news and photos on an Android TV, Fire TV or Android tablet. No special hardware, and nothing complicated to set up.</p>
@@ -75,7 +75,7 @@
     </section>
 
     <section class="screens-section section-wrap" id="screens">
-      <div class="section-heading centered">
+      <div class="section-heading">
         <h2>Screenshots</h2>
         <p>Pick a layout, an orientation, a theme and a style.</p>
       </div>
@@ -83,13 +83,13 @@
         <div class="seg" role="group" aria-label="Layout" data-key="layout"><button type="button" data-v="1" aria-pressed="true">Everything</button><button type="button" data-v="2" aria-pressed="false">Photo clock</button><button type="button" data-v="3" aria-pressed="false">Calendar</button><button type="button" data-v="business" aria-pressed="false">Business</button><button type="button" data-v="cameras" aria-pressed="false">Cameras</button></div>
         <div class="seg" role="group" aria-label="Orientation" data-key="orient"><button type="button" data-v="landscape" aria-pressed="true">Landscape</button><button type="button" data-v="portrait" aria-pressed="false">Portrait</button></div>
         <div class="seg" role="group" aria-label="Theme" data-key="theme"><button type="button" data-v="dark" aria-pressed="true">Dark</button><button type="button" data-v="light" aria-pressed="false">Light</button></div>
-        <div class="seg" role="group" aria-label="Style" data-key="style"><button type="button" data-v="float" aria-pressed="true">Float</button><button type="button" data-v="lines" aria-pressed="false">Lines</button></div>
+        <div class="seg" role="group" aria-label="Style" data-key="style"><button type="button" data-v="float" aria-pressed="false">Float</button><button type="button" data-v="lines" aria-pressed="true">Lines</button></div>
       </div>
-      <figure class="shot-stage" id="stage" data-orient="landscape"><img id="shot" src="assets/screens/landscape-1-dark.jpg" width="1920" height="1080" alt="QRK Board, everything layout, landscape, dark theme, float style" loading="lazy"></figure>
+      <figure class="shot-stage" id="stage" data-orient="landscape"><img id="shot" src="assets/screens/landscape-1-dark-lines.jpg" width="1920" height="1080" alt="QRK Board, everything layout, landscape, dark theme, lines style" loading="lazy"></figure>
     </section>
 
     <section class="editor-section section-wrap" id="how-it-works">
-      <div class="section-heading centered">
+      <div class="section-heading">
         <h2>Set it up to suit your space</h2>
         <p>Choose a starting layout, add the tiles you need, and adjust their position and size in the visual editor.</p>
       </div>
@@ -105,34 +105,31 @@
     </section>
 
     <section class="audience-section" id="home">
-      <div class="section-wrap audience-grid">
-        <div class="audience-copy">
-          <div class="eyebrow">For home · Free</div>
-          <h2>A family board for the kitchen TV</h2>
-          <p>Use a TV, tablet or spare screen as the place everyone checks before heading out the door.</p>
+      <div class="section-wrap wide-board">
+        <div class="ruled">
+          <div>
+            <div class="eyebrow">For home · Free</div>
+            <h2>A family board for the kitchen TV</h2>
+            <p>Use a TV, tablet or spare screen as the place everyone checks before heading out the door.</p>
+            <div class="cta-row"><a class="button button-primary" href="#get-app">Get the free dashboard</a><a class="text-link" href="/home-dashboard/">More for home</a></div>
+          </div>
           <ul class="feature-list">
             <li><b>Family calendar</b><small>Today’s plans and what’s coming up.</small></li>
             <li><b>Weather, news and quotes</b><small>The forecast, headlines and a quote of the day.</small></li>
             <li><b>Countdowns and device status</b><small>Count down to a big day or check if your printer is online.</small></li>
           </ul>
-          <div class="cta-row"><a class="button button-primary" href="#get-app">Get the free dashboard</a><a class="text-link" href="/home-dashboard/">More for home</a></div>
         </div>
-        <div class="shot-card fade tilt-left" data-fade>
-          <img src="assets/screens/home-light.jpg" width="1920" height="1080" alt="A home board: clock, weather, today and coming up, a month calendar, days to go, quote of the day and device status." loading="lazy">
-          <img src="assets/screens/home-dark.jpg" width="1920" height="1080" alt="" aria-hidden="true" loading="lazy">
-          <img src="assets/screens/home-sand.jpg" width="1920" height="1080" alt="" aria-hidden="true" loading="lazy">
-        </div>
+        <div class="shot-card"><img src="assets/screens/landscape-3-dark-lines.jpg" width="1920" height="1080" alt="The calendar layout: clock, weather, a five-week calendar, today and coming up." loading="lazy"></div>
       </div>
     </section>
 
     <section class="business-section" id="business">
-      <div class="section-wrap business-grid">
-        <div class="shot-card fade portrait tilt-right" data-fade>
-          <img src="assets/screens/business-dark.jpg" width="1080" height="1920" alt="A portrait clinic board: logo, clock, dials for wait time and rooms in use, today's and coming training events, bars for staff, appointments and prescriptions, and visits per hour as stacked bars." loading="lazy">
-          <img src="assets/screens/business-light.jpg" width="1080" height="1920" alt="" aria-hidden="true" loading="lazy">
-          <img src="assets/screens/business-sand.jpg" width="1080" height="1920" alt="" aria-hidden="true" loading="lazy">
+      <div class="section-wrap tall-board">
+        <div class="shot-card fade" data-fade>
+            <img src="assets/screens/business-dark-lines.jpg" width="1080" height="1920" alt="A portrait clinic board: logo, clock, dials for wait time and rooms in use, today's and coming training events, bars for staff, appointments and prescriptions, and visits per hour as stacked bars." loading="lazy">
+            <img src="assets/screens/business-light-lines.jpg" width="1080" height="1920" alt="" aria-hidden="true" loading="lazy">
         </div>
-        <div class="business-copy">
+        <div class="ruled">
           <div class="eyebrow">For business · Pro</div>
           <h2>A shared screen for your team</h2>
           <p>Show sales targets, wait times, quality metrics and more where everyone can see them.</p>
@@ -147,23 +144,22 @@
     </section>
 
     <section class="audience-section" id="cameras">
-      <div class="section-wrap audience-grid">
-        <div class="audience-copy">
+      <div class="section-wrap tall-board right">
+        <div class="ruled">
           <div class="eyebrow">Cameras</div>
           <h2>Camera snapshots on your board</h2>
           <p>Snapshot views for up to 4 cameras, beside your calendar and weather, with motion alerts on supported cameras.</p>
           <div class="cta-row"><a class="button button-primary" href="/security-camera-dashboard/">More about cameras</a></div>
         </div>
-        <div class="shot-card fade portrait tilt-left" data-fade>
-          <img src="assets/screens/cameras-sand.jpg" width="1080" height="1920" alt="A portrait home board: clock, weather, devices, today's agenda and four camera views." loading="lazy">
-          <img src="assets/screens/cameras-dark.jpg" width="1080" height="1920" alt="" aria-hidden="true" loading="lazy">
-          <img src="assets/screens/cameras-light.jpg" width="1080" height="1920" alt="" aria-hidden="true" loading="lazy">
+        <div class="shot-card fade" data-fade>
+            <img src="assets/screens/cameras-dark-lines.jpg" width="1080" height="1920" alt="A portrait home board: clock, weather, devices, today's agenda and four camera views." loading="lazy">
+            <img src="assets/screens/cameras-light-lines.jpg" width="1080" height="1920" alt="" aria-hidden="true" loading="lazy">
         </div>
       </div>
     </section>
 
     <section class="pricing-section section-wrap" id="pro">
-      <div class="section-heading centered">
+      <div class="section-heading">
         <h2>Pricing</h2>
         <p>The home dashboard is free. Cameras and Pro are monthly subscriptions.</p>
       </div>
@@ -229,7 +225,7 @@
     </section>
   </main>
 
-  <footer class="site-footer"><div class="section-wrap footer-inner"><a class="brand" href="/"><canvas class="logo" width="152" height="152" aria-hidden="true"></canvas><span>QRK <b>Board</b></span></a><span class="footer-tagline">Dashboards for Android TV, Fire TV and Android tablets.</span><div class="footer-links"><a href="/home-dashboard/">Home</a><a href="/business-dashboard/">Business</a><a href="/security-camera-dashboard/">Cameras</a><a href="privacy.html">Privacy</a><a href="#faq">FAQ</a><a href="/help.html">Help</a><a href="feedback.html">Feedback</a><a href="mailto:qrkboard@gmail.com">Contact</a></div><span class="copyright">© <span id="year">2026</span> QRK Board</span></div></footer>
-  <script src="script.js?v=12"></script>
+  <footer class="site-footer"><div class="section-wrap footer-inner"><a class="brand" href="/"><canvas class="logo" width="152" height="152" aria-hidden="true"></canvas><span>QRK <b>Board</b></span></a><span class="footer-tagline">Dashboards for Android TV, Fire TV and Android tablets.</span><div class="footer-links"><a href="/home-dashboard/">Home</a><a href="/business-dashboard/">Business</a><a href="/security-camera-dashboard/">Cameras</a><a href="privacy.html">Privacy</a><a href="#faq">FAQ</a><a href="/help.html">Help</a><a href="feedback.html">Feedback</a><a href="mailto:qrkboard@gmail.com">Contact</a></div><span class="copyright">© <span id="year">2027</span> QRK Board</span></div></footer>
+  <script src="script.js?v=14"></script>
 </body>
 </html>
