@@ -26,13 +26,13 @@ if (year) year.textContent = Math.max(2027, new Date().getFullYear());
     const b = e.target.closest('button'); if (!b) return;
     st[seg.dataset.key] = b.dataset.v;
     seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    const land = st.orient === 'landscape', lines = st.style === 'lines' ? '-lines' : '';
+    const land = st.orient === 'landscape', style = st.style === 'float' ? '' : `-${st.style}`;
     stage.dataset.orient = st.orient;
     img.width = land ? 1920 : 1080; img.height = land ? 1080 : 1920;
     img.alt = `QRK Board, ${names[st.layout]} layout, ${st.orient}, ${st.theme} theme, ${st.style} style`;
     img.src = base + (/^\d$/.test(st.layout)
-      ? `${st.orient}-${st.layout}-${st.theme}${lines}.jpg`
-      : `${st.layout}${land ? '-landscape' : ''}-${st.theme}${lines}.jpg`);
+      ? `${st.orient}-${st.layout}-${st.theme}${style}.jpg`
+      : `${st.layout}${land ? '-landscape' : ''}-${st.theme}${style}.jpg`);
   }));
 })();
 
