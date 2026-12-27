@@ -13,7 +13,7 @@ if (toggle && nav) {
   }));
 }
 const year = document.querySelector('#year');
-if (year) year.textContent = new Date().getFullYear();
+if (year) year.textContent = Math.max(2027, new Date().getFullYear());
 
 // Screenshot picker: layout, orientation, theme and style.
 (function () {
