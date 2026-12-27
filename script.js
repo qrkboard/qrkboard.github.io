@@ -19,7 +19,7 @@ if (year) year.textContent = Math.max(2027, new Date().getFullYear());
 (function () {
   const stage = document.getElementById('stage'), img = document.getElementById('shot');
   if (!stage || !img) return;
-  const st = { layout: '1', orient: 'landscape', theme: 'dark', style: 'float' };
+  const st = { layout: '1', orient: 'landscape', theme: 'dark', style: 'lines' };
   const names = { '1': 'everything', '2': 'photo clock', '3': 'calendar', business: 'business', cameras: 'cameras' };
   const base = img.getAttribute('src').startsWith('/') ? '/assets/screens/' : 'assets/screens/';
   document.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e => {
