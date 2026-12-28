@@ -40,7 +40,8 @@ one tap and holds no private text.</p>
 starting</a></li>
 <li><a href="#cant-open-settings">I can't open the settings
 page</a></li>
-<li><a href="#calendars">My calendar is empty or missing events</a></li>
+<li><a href="#calendars">Add my calendar, or it is empty or missing
+events</a></li>
 <li><a href="#cameras">A camera shows no picture</a></li>
 <li><a href="#weather">Weather is wrong or missing</a></li>
 <li><a href="#news">News is empty</a></li>
@@ -54,10 +55,10 @@ locked</a></li>
 </ul>
 <h2 id="black-screen">Black screen</h2>
 <ol type="1">
-<li>Wait a minute. The board shows a start-up animation, then the
+<li>Wait a minute. QRK Board shows a start-up animation, then the
 layout.</li>
-<li>Press Back or Home once, then open QRK Board again. On Android the
-board only runs while the app is on screen.</li>
+<li>Press Back or Home once, then open QRK Board again. On Android QRK
+Board only runs while the app is on screen.</li>
 <li>In the web app, open <strong>Device › More › Restart or
 reset</strong> and choose <strong>Restart</strong>.</li>
 <li>Check the layout in <strong>Display › Layout</strong>: a layout with
@@ -69,33 +70,47 @@ standard one back.</li>
 <p>Still black? <a href="#send-a-report">Send a report</a>.</p>
 <h2 id="cant-open-settings">Can't open settings</h2>
 <ol type="1">
-<li>The phone or computer and the board must be on the same Wi-Fi or
+<li>The phone or computer and QRK Board must be on the same Wi-Fi or
 network.</li>
-<li>Use the address on the board's setup card or in the app (for example
+<li>Use the address on the setup card or in the app (for example
 <code>http://192.168.1.20:8088</code>). Names ending in
 <code>.local</code> don't work on every network: use the number.</li>
 <li>A guest Wi-Fi or a network that isolates devices blocks it. Join the
 main network.</li>
 <li>Type <code>http://</code>, not <code>https://</code>.</li>
-<li>Restart the board and try again.</li>
+<li>Restart QRK Board and try again.</li>
 </ol>
-<p>Still can't? Send a report from the board itself if you can reach it,
+<p>Still can't? Send a report from QRK Board itself if you can reach it,
 or <a href="https://qrkboard.ca/feedback.html">contact us</a>.</p>
 <h2 id="calendars">Calendars</h2>
+<p><strong>Add a calendar:</strong> QRK Board needs the calendar's
+<strong>iCal (ICS)</strong> link. Copy it, then in the web app go to
+<strong>Widgets › Calendars › Add calendar</strong>, give it a name and
+paste the link into <strong>Calendar URL</strong>. Save.</p>
+<p>The right link ends in <code>.ics</code>, or is called "iCal" or
+"secret address". A link that opens a calendar page ("HTML", "view")
+doesn't work. These steps are easiest in a browser on a computer; on a
+phone, ask the browser for the desktop site.</p>
+<ul>
+<li><strong>Google:</strong> calendar.google.com › Settings › your
+calendar under "Settings for my calendars" › Integrate calendar ›
+<strong>Secret address in iCal format</strong>. Anyone with the link can
+see your events: keep it private, and use Reset next to it if it
+leaks.</li>
+<li><strong>Outlook:</strong> Calendar › Settings › Calendar › Shared
+calendars › Publish a calendar. Pick the calendar and "Can view all
+details", Publish, then copy the <strong>ICS</strong> link. A work or
+school account may not allow publishing: ask whoever runs it.</li>
+<li><strong>Yahoo:</strong> calendar.yahoo.com › your calendar's menu ›
+Share. Turn on the link and copy the <strong>iCal</strong> one, not the
+HTML one. Anyone with the link can see the calendar.</li>
+<li><strong>Others:</strong> look for "iCal", "ICS" or "subscribe", not
+"HTML".</li>
+</ul>
 <p><strong>Empty, or an error:</strong></p>
 <ol type="1">
-<li>Use the calendar's <strong>iCal (ICS)</strong> link, not the web
-page link. It ends in <code>.ics</code> or says "iCal" or "secret
-address".
-<ul>
-<li>Google: Settings › your calendar › Integrate › Secret address in
-iCal format.</li>
-<li>Outlook: Calendar › Shared calendars › Publish a calendar, then copy
-the ICS link.</li>
-<li>Yahoo and others: look for "iCal" or "ICS", not "HTML".</li>
-</ul></li>
-<li>A link starting with <code>webcal://</code> needs
-<code>https://</code> instead.</li>
+<li>Is it the iCal link, not the web page link? (See above.)</li>
+<li>A link starting with <code>webcal://</code> works as it is.</li>
 <li>Open the link in a browser: it should download a file, not show a
 page.</li>
 <li>A newly published calendar can take a few minutes to appear.</li>
@@ -116,10 +131,10 @@ and Apple devices use the iCal link.</p>
 <ol type="1">
 <li>Use the <strong>Test</strong> button on the camera's card first. It
 says what failed.</li>
-<li>The camera and the board must be on the same network.</li>
+<li>The camera and QRK Board must be on the same network.</li>
 <li>Check the address, port, user name and password. Passwords with
 symbols can break addresses: try a simpler one on a camera user you
-create just for the board.</li>
+create just for QRK Board.</li>
 <li>A picture but no live video: the camera may use a video format this
 device can't play. Try the camera's sub-stream or H.264.</li>
 <li>Black or frozen picture: fewer cameras at once, or a lower
@@ -134,7 +149,7 @@ on the card.</li>
 <strong>City</strong>.</li>
 <li>Wrong units: set <strong>Metric</strong>.</li>
 <li>Weather comes from public services (weather.gov in the US,
-Environment Canada, MET Norway elsewhere). If one is down, the board
+Environment Canada, MET Norway elsewhere). If one is down, QRK Board
 keeps the last forecast and tries again.</li>
 <li>Check the device's clock and time zone.</li>
 </ol>
@@ -183,8 +198,8 @@ switch, uninstall one first. That erases its settings, so make a backup
 <li><strong>Store apps</strong> update through the store. The Software
 update card is for downloaded APKs and the Pi.</li>
 <li>Android won't install a lower version over a higher one.</li>
-<li>An update that fails: restart the board, then try again. Keep the
-board plugged in during the update.</li>
+<li>An update that fails: restart QRK Board, then try again. Keep the
+device plugged in during the update.</li>
 </ul>
 <h2 id="send-a-report">Send a report</h2>
 <ol type="1">
